@@ -1,11 +1,37 @@
 # Kurulum ve kullanım
 
-## Eklenti olarak kurulum
+## Yalnız GitHub repo bağlantısıyla kurulum
 
-1. `downloads/pod-print-qc-1.4.1.zip` dosyasını indirin. GitHub dosya sayfasında **Download raw file** düğmesini kullanabilirsiniz.
-2. Kullandığınız istemcinin eklenti oluşturma/yükleme bölümü ZIP içe aktarmayı destekliyorsa bu ZIP’i yükleyin. ZIP’i açıp yeniden paketlemeniz gerekmez.
-3. Sohbette **Baskı Öncesi Kontrol** eklentisini seçin ve gerçek PNG dosyanızı ekleyin.
-4. Örnek istek: “Bu PNG’ye baskı öncesi kalite kontrolü yap. Orijinali koru; uygun profille ayrı temiz kopya oluştur ve yeniden kontrol et.” Yalnız ölçüm için açıkça “sadece analiz, temizleme ve yeniden boyutlandırma yapma” yazın.
+Codex'e şu bağlantıyı verip “Bu repodaki Baskı Öncesi Kontrol eklentisini skill ve bağımlılıklarıyla kur” yazabilirsiniz:
+
+https://github.com/durumultishop-ship-it/baski-oncesi-kontrol-plugin
+
+Bu repo `.agents/plugins/marketplace.json` içerir. Kurulum yapan ajan, aşağıdaki desteklenen komutlarla repo'yu eklenti kaynağı olarak ekleyip eklentiyi kurmalıdır. Kullanıcının ZIP indirmesi veya göndermesi gerekmez.
+
+```text
+codex plugin marketplace add https://github.com/durumultishop-ship-it/baski-oncesi-kontrol-plugin --ref main
+codex plugin add pod-print-qc@baski-oncesi-kontrol
+```
+
+Kurulumu kontrol etmek için:
+
+```text
+codex plugin list --marketplace baski-oncesi-kontrol --json
+```
+
+Masaüstü arayüzünde **Add plugin marketplace** bölümüne aynı GitHub repo adresi eklenebilir; ardından **Baskı Öncesi Kontrol** seçilerek kurulur. Kurulum tamamlandıktan sonra yeni sohbet başlatın. Menü adları istemci sürümüne göre değişebilir.
+
+PNG işleme ortamında bağımlılıkları kurmak için, kurulmuş eklentinin veya klonlanan repo'nun kökünden:
+
+```text
+python -m pip install -r skills/pod-print-qc/requirements.txt
+```
+
+Örnek kullanım: “Bu PNG'ye baskı öncesi kalite kontrolü yap. Orijinali koru; uygun profille ayrı temiz kopya oluştur ve yeniden kontrol et.” Yalnız ölçüm için açıkça “sadece analiz, temizleme ve yeniden boyutlandırma yapma” yazın.
+
+## İsteğe bağlı ZIP kurulumu
+
+Repo üzerinden kurulum ana yöntemdir. ZIP içe aktarmayı destekleyen başka bir istemci kullanılacaksa `downloads/pod-print-qc-1.4.1.zip` alternatif olarak mevcuttur.
 
 Kullandığınız hesabın eklenti yüklemeyi, Python yürütmeyi ve gerçek dosyaya erişimi desteklemesi gerekir. Aynı paket bu yetenekleri kendisi sağlayamaz. Yerel bir istemcide destekleniyorsa, kökteki `.codex-plugin/plugin.json` uyumluluk tanımı ve `skills/` klasörü de korunmuştur.
 

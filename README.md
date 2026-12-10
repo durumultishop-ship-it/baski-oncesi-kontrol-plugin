@@ -2,7 +2,20 @@
 
 PNG baskı kalite kontrolü ve ayrı bir temiz kopya üretimi için `pod-print-qc` 1.4.1.
 
-**[Kurulum ZIP’ini indir](downloads/pod-print-qc-1.4.1.zip)** · **[Kurulum ve kullanım](KURULUM.md)** · **[Doğrulama](VERIFICATION.json)**
+**[GitHub repo bağlantısından kurulum](KURULUM.md)** · **[Doğrulama](VERIFICATION.json)**
+
+Codex'e bu repo bağlantısını verip **“Bu repodaki Baskı Öncesi Kontrol eklentisini skill ve bağımlılıklarıyla kur”** yazın:
+
+https://github.com/durumultishop-ship-it/baski-oncesi-kontrol-plugin
+
+ZIP göndermeden doğrudan kurulum:
+
+```text
+codex plugin marketplace add https://github.com/durumultishop-ship-it/baski-oncesi-kontrol-plugin --ref main
+codex plugin add pod-print-qc@baski-oncesi-kontrol
+```
+
+Repo, Codex'in tanıdığı `.agents/plugins/marketplace.json` kataloğunu içerir. Kurulumdan sonra yeni sohbet başlatın. PNG işleme bağımlılıkları ve ayrıntılar için [KURULUM.md](KURULUM.md) belgesini izleyin.
 
 Bu paylaşım sürümünde kişisel yazar adı ve e-posta alanları çıkarılmıştır. `skills/` içindeki altı dosya, çalışan 1.4.1 kaynaklarıyla SHA-256 düzeyinde aynıdır. Paket; hesap bağlantısı, API anahtarı, yerel kullanıcı yolu veya kullanıcı tasarımı içermez. Analiz ve her iki temizleme profilinin sentetik PNG üzerindeki çıktıları kaynak sürümle karşılaştırılmıştır.
 
