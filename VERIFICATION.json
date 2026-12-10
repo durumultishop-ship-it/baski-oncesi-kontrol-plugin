@@ -41,7 +41,8 @@
   "package_file_count": 9,
   "package_sha256": "4542d12ce970094b7efff19a322abe5cf32e64b5a99a8451a235f26e58c040d1",
   "limitations": [
-    "Synthetic checks do not replace installation testing in another account.",
+    "GitHub installation verified in an isolated Codex profile; availability in other hosts and accounts depends on their capabilities.",
+    "Python, Pillow, NumPy and actual PNG access are needed for processing.",
     "No hosted MCP server is bundled.",
     "GitHub account identity remains public."
   ],
@@ -55,5 +56,18 @@
       "github_token",
       "openai_token"
     ]
+  },
+  "direct_github_install": {
+    "result": "PASS",
+    "source": "https://github.com/durumultishop-ship-it/baski-oncesi-kontrol-plugin",
+    "tested_commit": "0cf5a97",
+    "environment": "Isolated fresh Codex profile; existing user profile unchanged",
+    "marketplace": "baski-oncesi-kontrol",
+    "plugin_id": "pod-print-qc@baski-oncesi-kontrol",
+    "version": "1.4.1",
+    "installed": true,
+    "enabled": true,
+    "skill_files_byte_identical": 6,
+    "user_supplied_zip_required": false
   }
 }
