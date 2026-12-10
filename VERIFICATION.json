@@ -1,0 +1,59 @@
+{
+  "package": "pod-print-qc",
+  "version": "1.4.1",
+  "scope": "Sanitized source export; no change to skill or script behavior.",
+  "metadata_removed": {
+    "plugin.json": [
+      "author",
+      "developerName (interface)"
+    ],
+    ".codex-plugin/plugin.json": [
+      "author",
+      "developerName (interface)"
+    ]
+  },
+  "preserved_skill_files_sha256": {
+    "skills/pod-print-qc/references/cleanup.md": "7a0cd535e95ae1ac8e059291b0edeb96b3d90e676877a00d6454198bcdfd5c92",
+    "skills/pod-print-qc/references/print-sizing.md": "52c1e60efa8247f279ea193f910d1fce279adab23d5b026afd4b88dd3fd4066f",
+    "skills/pod-print-qc/requirements.txt": "389b5efdf54260d692df060809ec23f97013802d41ab5e78a588e3bf42859209",
+    "skills/pod-print-qc/scripts/analyze_png.py": "c0fc7cfb7184c53b5231e3e6de4837ca66b87c9d18a7db63d634bd5383c502b2",
+    "skills/pod-print-qc/scripts/clean_png.py": "fc031bd5fbab59d7f6f0eb5834957e89e572084e37116795a3f061395dcb802e",
+    "skills/pod-print-qc/SKILL.md": "4bc4c5c86ea3b141768e2839280314e5187737c3f35834244725ff8e5bb07030"
+  },
+  "checks": [
+    {
+      "check": "analysis",
+      "result": "PASS",
+      "matching_output_files": 6
+    },
+    {
+      "check": "cleanup_preserve_edges",
+      "result": "PASS",
+      "matching_output_files": 15
+    },
+    {
+      "check": "cleanup_binary_alpha",
+      "result": "PASS",
+      "matching_output_files": 15
+    }
+  ],
+  "source_fixture_unchanged": true,
+  "package_file_count": 9,
+  "package_sha256": "4542d12ce970094b7efff19a322abe5cf32e64b5a99a8451a235f26e58c040d1",
+  "limitations": [
+    "Synthetic checks do not replace installation testing in another account.",
+    "No hosted MCP server is bundled.",
+    "GitHub account identity remains public."
+  ],
+  "privacy_pattern_scan": {
+    "result": "PASS",
+    "text_files_scanned": 12,
+    "patterns": [
+      "email",
+      "windows_user_path",
+      "private_key",
+      "github_token",
+      "openai_token"
+    ]
+  }
+}

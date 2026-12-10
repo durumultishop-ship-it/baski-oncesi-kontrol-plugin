@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "description": "Création et PNG fournis : contrôle, nettoyage sélectif et profil alpha0/255 pour les graphismes Podbul.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [],
+        "category": "Creativity",
+        "defaultPrompt": "Analyse ce PNG pour les risques POD UV, DTF et DTG à partir de ses pixels réels, sans modifier l’original.",
+        "displayName": "Baskı Öncesi Kontrol",
+        "longDescription": "Créez un design POD ou fournissez un PNG : inspection des vrais pixels, nettoyage d’une copie et contrôle final. Inclut un profil Podbul pour les graphismes à aplats : alpha normalisé à0/255 avec vérification obligatoire de zéro pixel semi-transparent, RGB préservé et original conservé. Un profil conservateur protège les effets alpha intentionnels. Les rapports distinguent pixels semi-transparents, résidus éloignés et conformité au seul critère alpha0/255. Trois preuves visuelles et bilan avant/après. Requiert les fichiers réels et Python/Pillow/NumPy. Le contrôle local ne vaut pas validation de tous les critères dans l’interface Podbul.",
+        "shortDescription": "Contrôle des pixels PNG"
+      }
+    }
+  },
+  "keywords": [
+    "POD",
+    "PNG",
+    "UV",
+    "DTF",
+    "DTG",
+    "alpha",
+    "prepress"
+  ],
+  "name": "pod-print-qc",
+  "version": "1.4.1"
+}
